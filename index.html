@@ -96,6 +96,43 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 @media (max-width: 560px) { .site-nav .brand span { display: none; } .site-nav ul a { padding: 0 10px; font-size: 0.9rem; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* games-css:start */
+.pill { display: inline-block; align-self: flex-start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--void); background: var(--lime); border-radius: 999px; padding: 2px 12px; }
+.pill.dev { background: var(--cyan); }
+.pill.early { background: var(--magenta); color: var(--void); }
+.gtitle { font-family: var(--display); font-size: clamp(2.6rem, 8vw, 5.2rem); line-height: 1; margin: 14px 0 0; color: var(--ghost); overflow-wrap: anywhere; }
+.gtitle.g1 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--magenta); }
+.gtitle.g2 { text-shadow: 0 0 6px var(--lime), 0 0 26px var(--lime); }
+.gtitle.g3 { text-shadow: 0 0 6px var(--cyan), 0 0 26px var(--cyan); }
+.gtitle.g4 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--cyan); }
+.gtitle.g5 { text-shadow: 0 0 6px var(--lime), 0 0 26px var(--cyan); }
+.gtitle.g6 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--lime); }
+.game h2.g5 { text-shadow: 0 0 6px var(--lime), 0 0 24px var(--cyan); }
+.game h2.g6 { text-shadow: 0 0 6px var(--magenta), 0 0 24px var(--lime); }
+.game h2 a { color: inherit; text-decoration: none; }
+.ghero { padding-block: 40px 48px; background: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--accent, #19F0FF) 20%, transparent), transparent 62%); border-bottom: 1px solid var(--edge); }
+.back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
+.gtag { font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--muted); max-width: 44ch; margin: 16px 0 0; }
+.gbody { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.gbody h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); margin: 0 0 14px; }
+.gbody h3 { font-family: var(--display); font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); margin: 26px 0 10px; }
+.gbody p { color: var(--muted); margin: 0 0 14px; max-width: 62ch; }
+.gbody ul.list { color: var(--muted); padding-left: 1.2em; display: grid; gap: 8px; margin: 0; }
+.panel { border: 1px solid var(--edge); background: var(--panel); border-radius: 16px; padding: 24px; }
+.facts dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 18px; margin: 0; }
+.facts dt { color: var(--cyan); font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; padding-top: 4px; }
+.facts dd { margin: 0; }
+.note { border-left: 3px solid var(--lime); padding: 8px 14px; color: var(--muted); background: rgba(198,255,61,0.06); border-radius: 0 8px 8px 0; margin-top: 18px; }
+.morehead { margin-bottom: 20px; }
+.more { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.gcard { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; border: 1px solid var(--edge); background: var(--panel); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--ghost); min-width: 0; }
+.gcard:hover, .gcard:focus-visible { border-color: var(--cyan); }
+.gcard strong { font-family: var(--display); font-size: 1.15rem; font-weight: 400; }
+.gcard .blurb { color: var(--muted); font-size: 0.95rem; }
+.gcard .go { margin-top: auto; color: var(--cyan); font-weight: 700; }
+.site-nav ul a[aria-current="true"] { color: var(--ghost); border-bottom-color: var(--cyan); }
+@media (max-width: 860px) { .gbody { grid-template-columns: minmax(0, 1fr); } }
+/* games-css:end */
 </style>
 </head>
 <body>
@@ -138,16 +175,24 @@ html { scroll-behavior: smooth; }
           <p class="where"><a href="/minecraft-mods/">More in Minecraft Mods &rarr;</a></p>
         </article>
         <article class="path">
-          <div class="poster" role="img" aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow, all on itch.io"><span class="a">RESCUE RIG</span><span class="b">BOX ALARM</span><span class="a" style="text-shadow: 0 0 6px var(--cyan), 0 0 24px var(--cyan)">GNOME RUSH</span><span class="b" style="text-shadow: 0 0 6px var(--magenta), 0 0 24px var(--cyan)">THE BIG BLOW</span><span class="s">NOW ON ITCH.IO</span></div>
+          <div class="poster" role="img" aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow"><span class="a">RESCUE RIG</span><span class="b">BOX ALARM</span><span class="a" style="text-shadow: 0 0 6px var(--cyan), 0 0 24px var(--cyan)">GNOME RUSH</span><span class="b" style="text-shadow: 0 0 6px var(--magenta), 0 0 24px var(--cyan)">THE BIG BLOW</span><span class="s">ON ITCH.IO</span></div>
           <p class="eyebrow" style="margin: 0">Indie Games</p>
-          <h3>Four games on itch.io</h3>
-          <p>Rescue Rig is an EMS game built around basic life support. Box Alarm is a firefighting game where the fire sets the clock, and it is still in development. Gnome Rush is a gate-runner shooter where bathrobe dads defend the lawn from a garden gnome horde, with a Google Play release date to be announced. The Big Blow is a cozy open-world cleanup game where you blow a storm-wrecked town back to life, in early access with a free browser demo. All four are built in Unity.</p>
-          <div class="cta" style="margin-top: 0"><a class="btn solid" href="https://sideflow.itch.io/rescue-rig" target="_blank" rel="noopener">Play Rescue Rig</a><a class="btn" href="https://sideflow.itch.io/the-big-blow" target="_blank" rel="noopener">Try The Big Blow</a><a class="btn" href="https://sideflow.itch.io/gnome-rush" target="_blank" rel="noopener">Play Gnome Rush</a><a class="btn" href="https://sideflow.itch.io/box-alarm" target="_blank" rel="noopener">See Box Alarm</a></div>
-          <p class="where"><a href="/indie-games/">Details in Indie Games &rarr;</a></p>
+          <h3>Six indie games</h3>
+          <p>Rescue Rig, Gnome Rush and The Big Blow are out on itch.io, and Box Alarm is playable while it is still in development. Neon Nectar and Sapiens Go Home are on the way.</p>
+          <div class="cta" style="margin-top: 0"><a class="btn solid" href="/indie-games/">Browse all games</a></div>
         </article>
       </div>
     </div>
   </section>
+<!-- games-grid:start -->
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <p class="eyebrow">The games</p>
+      <h2 class="morehead" style="font-size: clamp(1.7rem, 4vw, 2.6rem)">Pick one. Play it sideways.</h2>
+      <div class="more"><a class="gcard" href="/games/rescue-rig/"><span class="pill live">Out now</span><strong>Rescue Rig</strong><span class="blurb">An EMS incremental game built around basic life support, made by a working medic.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/box-alarm/"><span class="pill dev">In development</span><strong>Box Alarm</strong><span class="blurb">A firefighting incremental game where the fire sets the clock.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/gnome-rush/"><span class="pill live">Out now</span><strong>Gnome Rush</strong><span class="blurb">A gate-runner squad shooter where bathrobe dads defend the lawn from a garden gnome horde.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/the-big-blow/"><span class="pill early">Early access</span><strong>The Big Blow</strong><span class="blurb">A cozy open-world cleanup game. A freak storm scattered a town, and you put it back together.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/neon-nectar/"><span class="pill dev">In development</span><strong>Neon Nectar</strong><span class="blurb">An endless neon butterfly garden. Grow it, fill it, collect every species.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/sapiens-go-home/"><span class="pill dev">In development</span><strong>Sapiens Go Home</strong><span class="blurb">A reverse alien invasion. The humans are the aliens, and the galaxy is not ready.</span><span class="go">See the game &rarr;</span></a></div>
+    </div>
+  </section>
+<!-- games-grid:end -->
 </main>
 
 <footer>
