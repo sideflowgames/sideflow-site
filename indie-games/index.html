@@ -59,6 +59,7 @@ h2 { font-family: var(--display); font-size: clamp(1.9rem, 4.6vw, 3rem); line-he
 footer { border-top: 1px solid var(--edge); padding-block: 44px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
 footer p { margin: 0; color: var(--muted); }
+footer .copy { flex-basis: 100%; border-top: 1px solid var(--edge); padding-top: 20px; font-size: 0.9rem; }
 footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3rem; margin-bottom: 6px; }
 .draw { stroke-dasharray: 1000; animation: draw 1.6s ease-out both; }
 @keyframes draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
@@ -93,6 +94,23 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 @media (max-width: 560px) { .site-nav .brand span { display: none; } .site-nav ul a { padding: 0 10px; font-size: 0.9rem; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* nav-css:start */
+.site-nav ul > li { position: relative; }
+.has-menu { display: flex; align-items: center; }
+.has-menu > a { padding-right: 4px !important; }
+.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
+.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
+.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
+.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
+.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
+.has-menu.open > .submenu { display: flex; }
+@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
+.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
+.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
+.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
+/* nav-css:end */
 /* nav-css:start */
 .site-nav ul > li { position: relative; }
 .has-menu { display: flex; align-items: center; }
@@ -266,6 +284,7 @@ html { scroll-behavior: smooth; }
       <p><a href="#" data-sf-cookie-settings>Cookie settings</a></p>
       <p>Contact: <a href="mailto:Sideflowgames@gmail.com">Sideflowgames@gmail.com</a></p>
     </div>
+    <p class="copy">&copy; 2026 Sideflow Games. All rights reserved.</p>
   </div>
 </footer>
 </div>
