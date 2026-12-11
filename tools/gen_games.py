@@ -115,16 +115,16 @@ GAMES_CSS = CSS_MARK_A + '''
 .pill.dev { background: var(--cyan); }
 .pill.early { background: var(--magenta); color: var(--void); }
 .gtitle { font-family: var(--display); font-size: clamp(2.6rem, 8vw, 5.2rem); line-height: 1; margin: 14px 0 0; color: var(--ghost); overflow-wrap: anywhere; }
-.gtitle.g1 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--magenta); }
-.gtitle.g2 { text-shadow: 0 0 6px var(--lime), 0 0 26px var(--lime); }
-.gtitle.g3 { text-shadow: 0 0 6px var(--cyan), 0 0 26px var(--cyan); }
-.gtitle.g4 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--cyan); }
-.gtitle.g5 { text-shadow: 0 0 6px var(--lime), 0 0 26px var(--cyan); }
-.gtitle.g6 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--lime); }
-.game h2.g5 { text-shadow: 0 0 6px var(--lime), 0 0 24px var(--cyan); }
-.game h2.g6 { text-shadow: 0 0 6px var(--magenta), 0 0 24px var(--lime); }
+.gtitle.g1 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--magenta) 32%, transparent); }
+.gtitle.g2 { text-shadow: 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
+.gtitle.g3 { text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.gtitle.g4 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.gtitle.g5 { text-shadow: 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.gtitle.g6 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
+.game h2.g5 { text-shadow: 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.game h2.g6 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
 .game h2 a { color: inherit; text-decoration: none; }
-.ghero { padding-block: 40px 48px; background: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--accent, #19F0FF) 20%, transparent), transparent 62%); border-bottom: 1px solid var(--edge); }
+.ghero { padding-block: 40px 48px; background: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--accent, #19F0FF) 11%, transparent), transparent 62%); border-bottom: 1px solid var(--edge); }
 .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
 .gtag { font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--muted); max-width: 44ch; margin: 16px 0 0; }
 .gbody { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -158,7 +158,7 @@ NAV_CSS = NAV_CSS_A + '''
 .menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
 .has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 24px rgba(25,240,255,0.08); z-index: 60; }
+.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
 .has-menu.open > .submenu { display: flex; }
 @media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
 .site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
@@ -303,7 +303,7 @@ hub_body = f'''<main>
 <section class="head" style="padding-bottom: 80px">
   <div class="wrap">
     <p class="eyebrow">Indie Games</p>
-    <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 6px var(--cyan), 0 0 26px var(--cyan)">Six games, all a little sideways.</h1>
+    <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">Six games, all a little sideways.</h1>
     <p class="lede">Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. Neon Nectar and Sapiens Go Home are on the way. Pick a game to see the details.</p>
     <div class="games">
 {''.join(game_card(g) for g in GAMES)}

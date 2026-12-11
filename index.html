@@ -67,9 +67,9 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 
 .banner { background: radial-gradient(ellipse at 50% 40%, #1A1A4A 0%, var(--void) 70%); border-bottom: 1px solid var(--edge); padding-block: 72px 64px; text-align: center; }
 .banner .stack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.banner svg { width: min(300px, 62vw); height: auto; filter: drop-shadow(0 0 18px rgba(25, 240, 255, 0.55)); }
-.banner h1 { font-family: var(--display); font-size: clamp(2.8rem, 11vw, 7.2rem); line-height: 1; letter-spacing: 0.02em; color: var(--ghost); text-shadow: 0 0 6px var(--cyan), 0 0 28px var(--cyan); }
-.banner .games { font-family: var(--display); font-size: clamp(1.1rem, 3.6vw, 2.2rem); letter-spacing: 0.5em; margin-right: -0.5em; color: var(--magenta); text-shadow: 0 0 18px var(--magenta); }
+.banner svg { width: min(300px, 62vw); height: auto; filter: drop-shadow(0 0 12px rgba(25, 240, 255, 0.22)); }
+.banner h1 { font-family: var(--display); font-size: clamp(2.8rem, 11vw, 7.2rem); line-height: 1; letter-spacing: 0.02em; color: var(--ghost); text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.banner .games { font-family: var(--display); font-size: clamp(1.1rem, 3.6vw, 2.2rem); letter-spacing: 0.5em; margin-right: -0.5em; color: var(--magenta); text-shadow: 0 0 8px color-mix(in srgb, var(--magenta) 40%, transparent); }
 .banner .tag { font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--lime); letter-spacing: 0.08em; margin-top: 8px; }
 .about { padding-block: 64px 24px; }
 .about p { max-width: 64ch; color: var(--muted); font-size: 1.15rem; margin: 18px 0 0; }
@@ -77,8 +77,8 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 .path { border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .path img, .poster { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; border: 1px solid var(--edge); display: block; }
 .poster { background: radial-gradient(ellipse at center, #1A1A4A 0%, var(--void) 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-family: var(--display); text-align: center; padding: 12px; }
-.poster .a { font-size: clamp(1.5rem, 4.4vw, 2.6rem); color: var(--ghost); text-shadow: 0 0 6px var(--magenta), 0 0 24px var(--magenta); line-height: 1; }
-.poster .b { font-size: clamp(1.5rem, 4.4vw, 2.6rem); color: var(--ghost); text-shadow: 0 0 6px var(--lime), 0 0 24px var(--lime); line-height: 1; }
+.poster .a { font-size: clamp(1.5rem, 4.4vw, 2.6rem); color: var(--ghost); text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--magenta) 32%, transparent); line-height: 1; }
+.poster .b { font-size: clamp(1.5rem, 4.4vw, 2.6rem); color: var(--ghost); text-shadow: 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); line-height: 1; }
 .poster .s { font-size: 0.8rem; letter-spacing: 0.3em; color: var(--muted); margin-top: 6px; }
 .path h3 { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; }
 .path p { margin: 0; color: var(--muted); }
@@ -101,16 +101,16 @@ html { scroll-behavior: smooth; }
 .pill.dev { background: var(--cyan); }
 .pill.early { background: var(--magenta); color: var(--void); }
 .gtitle { font-family: var(--display); font-size: clamp(2.6rem, 8vw, 5.2rem); line-height: 1; margin: 14px 0 0; color: var(--ghost); overflow-wrap: anywhere; }
-.gtitle.g1 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--magenta); }
-.gtitle.g2 { text-shadow: 0 0 6px var(--lime), 0 0 26px var(--lime); }
-.gtitle.g3 { text-shadow: 0 0 6px var(--cyan), 0 0 26px var(--cyan); }
-.gtitle.g4 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--cyan); }
-.gtitle.g5 { text-shadow: 0 0 6px var(--lime), 0 0 26px var(--cyan); }
-.gtitle.g6 { text-shadow: 0 0 6px var(--magenta), 0 0 26px var(--lime); }
-.game h2.g5 { text-shadow: 0 0 6px var(--lime), 0 0 24px var(--cyan); }
-.game h2.g6 { text-shadow: 0 0 6px var(--magenta), 0 0 24px var(--lime); }
+.gtitle.g1 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--magenta) 32%, transparent); }
+.gtitle.g2 { text-shadow: 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
+.gtitle.g3 { text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.gtitle.g4 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.gtitle.g5 { text-shadow: 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.gtitle.g6 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
+.game h2.g5 { text-shadow: 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
+.game h2.g6 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
 .game h2 a { color: inherit; text-decoration: none; }
-.ghero { padding-block: 40px 48px; background: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--accent, #19F0FF) 20%, transparent), transparent 62%); border-bottom: 1px solid var(--edge); }
+.ghero { padding-block: 40px 48px; background: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--accent, #19F0FF) 11%, transparent), transparent 62%); border-bottom: 1px solid var(--edge); }
 .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
 .gtag { font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--muted); max-width: 44ch; margin: 16px 0 0; }
 .gbody { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -142,7 +142,7 @@ html { scroll-behavior: smooth; }
 .menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
 .has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 24px rgba(25,240,255,0.08); z-index: 60; }
+.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
 .has-menu.open > .submenu { display: flex; }
 @media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
 .site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
@@ -192,7 +192,7 @@ html { scroll-behavior: smooth; }
           <p class="where"><a href="/minecraft-mods/">More in Minecraft Mods &rarr;</a></p>
         </article>
         <article class="path">
-          <div class="poster" role="img" aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow"><span class="a">RESCUE RIG</span><span class="b">BOX ALARM</span><span class="a" style="text-shadow: 0 0 6px var(--cyan), 0 0 24px var(--cyan)">GNOME RUSH</span><span class="b" style="text-shadow: 0 0 6px var(--magenta), 0 0 24px var(--cyan)">THE BIG BLOW</span><span class="s">ON ITCH.IO</span></div>
+          <div class="poster" role="img" aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow"><span class="a">RESCUE RIG</span><span class="b">BOX ALARM</span><span class="a" style="text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">GNOME RUSH</span><span class="b" style="text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">THE BIG BLOW</span><span class="s">ON ITCH.IO</span></div>
           <p class="eyebrow" style="margin: 0">Indie Games</p>
           <h3>Six indie games</h3>
           <p>Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. Neon Nectar and Sapiens Go Home are on the way.</p>

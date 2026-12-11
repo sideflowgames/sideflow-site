@@ -70,10 +70,10 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; align-items: center; }
 .hero h1 { font-family: var(--display); font-size: clamp(2.6rem, 8.2vw, 5.8rem); line-height: 0.95; letter-spacing: 0.01em; color: var(--ghost); }
 .hero h1 span { display: block; }
-.hero h1 .l1 { text-shadow: 0 0 6px var(--cyan), 0 0 26px var(--cyan); }
+.hero h1 .l1 { text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
 .sub { font-size: 1.15rem; color: var(--muted); margin: 22px 0 22px; max-width: 46ch; }
 .diagram { margin: 0; }
-.diagram svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 22px rgba(25, 240, 255, 0.25)); }
+.diagram svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 14px rgba(25, 240, 255, 0.10)); }
 .diagram figcaption { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
 .spin-a { transform-origin: 200px 200px; animation: spin 9s linear infinite; }
 .spin-b { transform-origin: 200px 200px; animation: spin 5s linear infinite reverse; }
@@ -87,7 +87,7 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 .facts span { color: var(--muted); font-size: 0.92rem; }
 .steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .steps li { border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.steps .n { font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--cyan); text-shadow: 0 0 16px rgba(25, 240, 255, 0.6); }
+.steps .n { font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--cyan); text-shadow: 0 0 8px rgba(25, 240, 255, 0.25); }
 .steps h3 { font-family: var(--display); font-size: 1.4rem; }
 .steps p { margin: 0; color: var(--muted); font-size: 0.98rem; }
 .stages { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -95,7 +95,7 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 .stages .n { font-family: var(--display); font-size: 0.8rem; letter-spacing: 0.3em; color: var(--lime); }
 .stages h3 { font-family: var(--display); font-size: 1.3rem; }
 .stages p { margin: 0; color: var(--muted); font-size: 0.98rem; }
-.stages li.end { border-color: var(--cyan); box-shadow: 0 0 28px rgba(25, 240, 255, 0.18); }
+.stages li.end { border-color: var(--cyan); box-shadow: 0 0 16px rgba(25, 240, 255, 0.07); }
 .stages li.tbd p { font-style: italic; }
 .mats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 36px 0 0; padding: 0; list-style: none; }
 .mats li { aspect-ratio: 1; border: 1px dashed var(--edge); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 1.6rem; color: var(--magenta); background: var(--panel); }
@@ -148,7 +148,7 @@ html { scroll-behavior: smooth; }
 .menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
 .has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 24px rgba(25,240,255,0.08); z-index: 60; }
+.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
 .has-menu.open > .submenu { display: flex; }
 @media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
 .site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }

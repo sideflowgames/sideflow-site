@@ -122,7 +122,7 @@
     'max-width:980px;margin:0 auto;box-sizing:border-box;padding:16px 18px;' +
     'padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));' +
     'background:#0B0B1A;color:#F2F0FF;border:1px solid rgba(25,240,255,.55);border-radius:14px;' +
-    'box-shadow:0 0 0 1px rgba(255,43,214,.25),0 12px 40px -8px rgba(255,43,214,.45);' +
+    'box-shadow:0 0 0 1px rgba(255,43,214,.18),0 12px 40px -8px rgba(0,0,0,.6);' +
     'font:16px/1.5 Inter,"Space Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;' +
     'display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}' +
     '#sf-consent *{box-sizing:border-box}' +
