@@ -133,12 +133,29 @@ html { scroll-behavior: smooth; }
 .site-nav ul a[aria-current="true"] { color: var(--ghost); border-bottom-color: var(--cyan); }
 @media (max-width: 860px) { .gbody { grid-template-columns: minmax(0, 1fr); } }
 /* games-css:end */
+/* nav-css:start */
+.site-nav ul > li { position: relative; }
+.has-menu { display: flex; align-items: center; }
+.has-menu > a { padding-right: 4px !important; }
+.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
+.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
+.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
+.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
+.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 24px rgba(25,240,255,0.08); z-index: 60; }
+.has-menu.open > .submenu { display: flex; }
+@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
+.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
+.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
+.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
+/* nav-css:end */
 </style>
 </head>
 <body>
 
 <div id="scroller">
-<nav class="site-nav" aria-label="Main"><div class="wrap"><a class="brand" href="/" aria-label="Sideflow Games home"><svg viewBox="0 0 240 170" aria-hidden="true"><path class="draw" pathLength="1000" d="M12 128 C52 28 92 28 122 92 S192 160 228 62" fill="none" stroke="#FF2BD6" stroke-width="14" stroke-linecap="round" opacity="0.9"/><path class="draw" pathLength="1000" d="M12 108 C52 8 92 8 122 72 S192 140 228 42" fill="none" stroke="#19F0FF" stroke-width="14" stroke-linecap="round"/><circle cx="168" cy="132" r="13" fill="#C6FF3D"/></svg><span>SIDEFLOW GAMES</span></a><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/minecraft-mods/">Minecraft Mods</a></li><li><a href="/indie-games/">Indie Games</a></li></ul></div></nav>
+<nav class="site-nav" aria-label="Main"><div class="wrap"><a class="brand" href="/" aria-label="Sideflow Games home"><svg viewBox="0 0 240 170" aria-hidden="true"><path class="draw" pathLength="1000" d="M12 128 C52 28 92 28 122 92 S192 160 228 62" fill="none" stroke="#FF2BD6" stroke-width="14" stroke-linecap="round" opacity="0.9"/><path class="draw" pathLength="1000" d="M12 108 C52 8 92 8 122 72 S192 140 228 42" fill="none" stroke="#19F0FF" stroke-width="14" stroke-linecap="round"/><circle cx="168" cy="132" r="13" fill="#C6FF3D"/></svg><span>SIDEFLOW GAMES</span></a><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/minecraft-mods/">Minecraft Mods</a></li><li class="has-menu"><a href="/indie-games/">Indie Games</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="games-menu" aria-label="Show games menu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="submenu" id="games-menu"><li><a href="/indie-games/">All games</a></li><li><a href="/games/rescue-rig/">Rescue Rig</a></li><li><a href="/games/box-alarm/">Box Alarm</a></li><li><a href="/games/gnome-rush/">Gnome Rush</a></li><li><a href="/games/the-big-blow/">The Big Blow</a></li><li><a href="/games/neon-nectar/">Neon Nectar</a></li><li><a href="/games/sapiens-go-home/">Sapiens Go Home</a></li></ul></li></ul></div></nav><script>/* nav-menu */(function(){var m=document.querySelector('.has-menu');if(!m)return;var b=m.querySelector('.menu-toggle');function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});document.addEventListener('click',function(e){if(!m.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus();}});})();</script>
 
 
 <header class="banner">
@@ -178,7 +195,7 @@ html { scroll-behavior: smooth; }
           <div class="poster" role="img" aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow"><span class="a">RESCUE RIG</span><span class="b">BOX ALARM</span><span class="a" style="text-shadow: 0 0 6px var(--cyan), 0 0 24px var(--cyan)">GNOME RUSH</span><span class="b" style="text-shadow: 0 0 6px var(--magenta), 0 0 24px var(--cyan)">THE BIG BLOW</span><span class="s">ON ITCH.IO</span></div>
           <p class="eyebrow" style="margin: 0">Indie Games</p>
           <h3>Six indie games</h3>
-          <p>Rescue Rig, Gnome Rush and The Big Blow are out on itch.io, and Box Alarm is playable while it is still in development. Neon Nectar and Sapiens Go Home are on the way.</p>
+          <p>Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. Neon Nectar and Sapiens Go Home are on the way.</p>
           <div class="cta" style="margin-top: 0"><a class="btn solid" href="/indie-games/">Browse all games</a></div>
         </article>
       </div>
@@ -189,7 +206,7 @@ html { scroll-behavior: smooth; }
     <div class="wrap">
       <p class="eyebrow">The games</p>
       <h2 class="morehead" style="font-size: clamp(1.7rem, 4vw, 2.6rem)">Pick one. Play it sideways.</h2>
-      <div class="more"><a class="gcard" href="/games/rescue-rig/"><span class="pill live">Out now</span><strong>Rescue Rig</strong><span class="blurb">An EMS incremental game built around basic life support, made by a working medic.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/box-alarm/"><span class="pill dev">In development</span><strong>Box Alarm</strong><span class="blurb">A firefighting incremental game where the fire sets the clock.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/gnome-rush/"><span class="pill live">Out now</span><strong>Gnome Rush</strong><span class="blurb">A gate-runner squad shooter where bathrobe dads defend the lawn from a garden gnome horde.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/the-big-blow/"><span class="pill early">Early access</span><strong>The Big Blow</strong><span class="blurb">A cozy open-world cleanup game. A freak storm scattered a town, and you put it back together.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/neon-nectar/"><span class="pill dev">In development</span><strong>Neon Nectar</strong><span class="blurb">An endless neon butterfly garden. Grow it, fill it, collect every species.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/sapiens-go-home/"><span class="pill dev">In development</span><strong>Sapiens Go Home</strong><span class="blurb">A reverse alien invasion. The humans are the aliens, and the galaxy is not ready.</span><span class="go">See the game &rarr;</span></a></div>
+      <div class="more"><a class="gcard" href="/games/rescue-rig/"><span class="pill live">Out now</span><strong>Rescue Rig</strong><span class="blurb">An EMS incremental game built around basic life support, made by a working medic.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/box-alarm/"><span class="pill live">Out now</span><strong>Box Alarm</strong><span class="blurb">A firefighting incremental game where the fire sets the clock.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/gnome-rush/"><span class="pill live">Out now</span><strong>Gnome Rush</strong><span class="blurb">A gate-runner squad shooter where bathrobe dads defend the lawn from a garden gnome horde.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/the-big-blow/"><span class="pill early">Early access</span><strong>The Big Blow</strong><span class="blurb">A cozy open-world cleanup game. A freak storm scattered a town, and you put it back together.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/neon-nectar/"><span class="pill dev">In development</span><strong>Neon Nectar</strong><span class="blurb">An endless neon butterfly garden. Grow it, fill it, collect every species.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/sapiens-go-home/"><span class="pill dev">In development</span><strong>Sapiens Go Home</strong><span class="blurb">A reverse alien invasion. The humans are the aliens, and the galaxy is not ready.</span><span class="go">See the game &rarr;</span></a></div>
     </div>
   </section>
 <!-- games-grid:end -->

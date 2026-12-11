@@ -28,20 +28,20 @@ GAMES = [
   facts=[('Status','Out now'),('Engine','Unity'),('Play','Browser or Windows download on itch.io'),('Price','Browser free, Windows download $2')],
   links=[('Play on itch.io','https://sideflow.itch.io/rescue-rig')],
   note='Rescue Rig is a game, not medical training.'),
- dict(slug='box-alarm', name='Box Alarm', cls='g2', accent='#C6FF3D', status='In development', pill='dev',
+ dict(slug='box-alarm', name='Box Alarm', cls='g2', accent='#C6FF3D', status='Out now', pill='live',
   hub='A firefighting incremental game where the fire sets the clock.',
   tag='A firefighting incremental game where the fire sets the clock.',
-  desc='Box Alarm is a firefighting incremental game from Sideflow Games, in development. Dispatch units, search the smoke, find the seat of the fire and rise from Probie to Battalion Chief.',
+  desc='Box Alarm is a firefighting incremental game from Sideflow Games. Dispatch units, search the smoke, find the seat of the fire and rise from Probie to Battalion Chief.',
   about=['The fire sets the clock. It grows or shrinks with every choice you make, so the call is only as long as your decisions let it be.',
-         'Box Alarm is still in development. It is public on itch.io, and it will change as it gets built.'],
+         'Box Alarm is out now on itch.io, free in your browser or as a Windows download.'],
   doing=['Dispatch the right units, then clear scene safety hazards before you attack',
          'Search through the smoke, find the seat of the fire and rescue victims',
          'Rarely, a Mayday: a firefighter is down and you have to reach them in the dark',
          'Climb the ranks and grow your apparatus',
          'Aimed at about four hours to reach the end'],
   extras=[('Your apparatus',['Engine','Squad','Quint','Ladder','Water Tender']),('Your career',['Probie','→','Battalion Chief'])],
-  facts=[('Status','In development'),('Engine','Unity'),('Play','Browser or Windows download on itch.io'),('Price','Browser free, Windows download $2'),('Mobile','Not playable on mobile')],
-  links=[('Get it on itch.io','https://sideflow.itch.io/box-alarm')],
+  facts=[('Status','Out now'),('Engine','Unity'),('Play','Browser or Windows download on itch.io'),('Price','Browser free, Windows download $2'),('Mobile','Not playable on mobile')],
+  links=[('Play on itch.io','https://sideflow.itch.io/box-alarm')],
   note='Box Alarm is a game, not firefighting training.'),
  dict(slug='gnome-rush', name='Gnome Rush', cls='g3', accent='#19F0FF', status='Out now', pill='live',
   hub='A gate-runner squad shooter where bathrobe dads defend the lawn from a garden gnome horde.',
@@ -106,6 +106,8 @@ HEAD_LINKS = re.search(r'(<link rel="preconnect".*?rel="stylesheet">)', base, re
 FAV = re.search(r'<link rel="icon" href="[^"]+">', base).group(0)
 STYLE = re.search(r'<style>(.*?)</style>', base, re.S).group(1)
 NAV = re.search(r'<nav class="site-nav".*?</nav>', base, re.S).group(0)
+NAV = re.sub(r'<li class="has-menu">.*?</ul></li>', '<li><a href="/indie-games/">Indie Games</a></li>', NAV, flags=re.S)
+NAV = re.sub(r'<script>/\* nav-menu \*/.*?</script>', '', NAV, flags=re.S)
 FOOTER = re.search(r'<footer>.*?</footer>', base, re.S).group(0)
 
 GAMES_CSS = CSS_MARK_A + '''
@@ -146,14 +148,44 @@ GAMES_CSS = CSS_MARK_A + '''
 @media (max-width: 860px) { .gbody { grid-template-columns: minmax(0, 1fr); } }
 ''' + CSS_MARK_B
 
-def nav_for(current):
-    n = NAV
-    n = n.replace(' aria-current="page"', '').replace(' aria-current="true"', '')
-    key = {'home': 'href="/">Home', 'mc': 'href="/minecraft-mods/">Minecraft Mods', 'games': 'href="/indie-games/">Indie Games'}[current[0]]
-    attr = ' aria-current="%s"' % current[1]
-    return n.replace(key, key.replace('">', '"' + attr + '>', 1), 1)
+NAV_CSS_A, NAV_CSS_B = '/* nav-css:start */', '/* nav-css:end */'
+NAV_CSS = NAV_CSS_A + '''
+.site-nav ul > li { position: relative; }
+.has-menu { display: flex; align-items: center; }
+.has-menu > a { padding-right: 4px !important; }
+.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
+.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
+.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
+.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
+.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 24px rgba(25,240,255,0.08); z-index: 60; }
+.has-menu.open > .submenu { display: flex; }
+@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
+.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
+.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
+.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
+''' + NAV_CSS_B
 
-def page(title, desc, path, body, nav_current, accent=None):
+NAV_JS = '''<script>/* nav-menu */(function(){var m=document.querySelector('.has-menu');if(!m)return;var b=m.querySelector('.menu-toggle');function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});document.addEventListener('click',function(e){if(!m.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus();}});})();</script>'''
+
+CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+def menu_html(cur_slug, hub_attr):
+    items = ''.join('<li><a href="/games/%s/"%s>%s</a></li>' % (g['slug'], ' aria-current="page"' if g['slug'] == cur_slug else '', H(g['name'])) for g in GAMES)
+    return ('<li class="has-menu"><a href="/indie-games/"%s>Indie Games</a>'
+            '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="games-menu" aria-label="Show games menu">%s</button>'
+            '<ul class="submenu" id="games-menu"><li><a href="/indie-games/">All games</a></li>%s</ul></li>') % (hub_attr, CHEV, items)
+
+def nav_for(current, cur_slug=None):
+    n = NAV.replace(' aria-current="page"', '').replace(' aria-current="true"', '')
+    if current[0] == 'home': n = n.replace('href="/">Home', 'href="/" aria-current="page">Home', 1)
+    if current[0] == 'mc': n = n.replace('href="/minecraft-mods/">Minecraft Mods', 'href="/minecraft-mods/" aria-current="page">Minecraft Mods', 1)
+    hub_attr = ' aria-current="%s"' % current[1] if current[0] == 'games' else ''
+    n = n.replace('<li><a href="/indie-games/">Indie Games</a></li>', menu_html(cur_slug, hub_attr), 1)
+    return n.replace('</nav>', '</nav>' + NAV_JS, 1)
+
+def page(title, desc, path, body, nav_current, accent=None, cur_slug=None):
     canon = SITE + path
     style_attr = ' style="--accent: %s"' % accent if accent else ''
     return f'''<!doctype html>
@@ -175,12 +207,13 @@ def page(title, desc, path, body, nav_current, accent=None):
 {HEAD_LINKS}
 <style>{STYLE}
 {GAMES_CSS}
+{NAV_CSS}
 </style>
 </head>
 <body{style_attr}>
 
 <div id="scroller">
-{nav_for(nav_current)}
+{nav_for(nav_current, cur_slug)}
 
 {body}
 {FOOTER}
@@ -259,7 +292,7 @@ def game_page(g):
 </section>
 </main>
 '''
-    return page('%s | Sideflow Games' % g['name'], g['desc'], '/games/%s/' % g['slug'], body, ('games', 'true'), g['accent'])
+    return page('%s | Sideflow Games' % g['name'], g['desc'], '/games/%s/' % g['slug'], body, ('games', 'true'), g['accent'], g['slug'])
 
 for g in GAMES:
     write('games/%s/index.html' % g['slug'], game_page(g))
@@ -271,7 +304,7 @@ hub_body = f'''<main>
   <div class="wrap">
     <p class="eyebrow">Indie Games</p>
     <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 6px var(--cyan), 0 0 26px var(--cyan)">Six games, all a little sideways.</h1>
-    <p class="lede">Rescue Rig, Gnome Rush and The Big Blow are out on itch.io, and Box Alarm is playable while it is still in development. Neon Nectar and Sapiens Go Home are on the way. Pick a game to see the details.</p>
+    <p class="lede">Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. Neon Nectar and Sapiens Go Home are on the way. Pick a game to see the details.</p>
     <div class="games">
 {''.join(game_card(g) for g in GAMES)}
     </div>
@@ -289,7 +322,7 @@ home = re.sub(r'\s*' + re.escape(CSS_MARK_A) + r'.*?' + re.escape(CSS_MARK_B), '
 home = home.replace('</style>\n</head>', GAMES_CSS + '\n</style>\n</head>', 1)
 # the Indie Games card: hub link instead of individual play buttons
 card_pat = re.compile(r'(<h3>)[^<]*itch\.io</h3>\s*<p>.*?</p>\s*<div class="cta".*?</div>\s*<p class="where">.*?</p>', re.S)
-new_card = ('<h3>Six indie games</h3>\n          <p>Rescue Rig, Gnome Rush and The Big Blow are out on itch.io, and Box Alarm is playable while it is still in development. '
+new_card = ('<h3>Six indie games</h3>\n          <p>Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. '
             'Neon Nectar and Sapiens Go Home are on the way.</p>\n          '
             '<div class="cta" style="margin-top: 0"><a class="btn solid" href="/indie-games/">Browse all games</a></div>')
 if card_pat.search(home):
@@ -297,6 +330,7 @@ if card_pat.search(home):
 elif '<h3>Six indie games</h3>' not in home:
     raise SystemExit('Home games card not found')
 home = home.replace('aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow, all on itch.io"', 'aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow"')
+home = home.replace('Rescue Rig, Gnome Rush and The Big Blow are out on itch.io, and Box Alarm is playable while it is still in development. ', 'Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. ')
 home = home.replace('<span class="s">NOW ON ITCH.IO</span>', '<span class="s">ON ITCH.IO</span>')
 GRID_A, GRID_B = '<!-- games-grid:start -->', '<!-- games-grid:end -->'
 home = re.sub(re.escape(GRID_A) + r'.*?' + re.escape(GRID_B) + r'\n?', '', home, flags=re.S)
@@ -312,7 +346,16 @@ grid = f'''{GRID_A}
 '''
 home, n = re.subn(r'(\n\s*</section>\n)(</main>)', lambda m: m.group(1) + grid + m.group(2), home, count=1)
 assert n == 1, 'could not place the games grid on Home'
+home = re.sub(r'\s*' + re.escape(NAV_CSS_A) + r'.*?' + re.escape(NAV_CSS_B), '', home, flags=re.S)
+home = home.replace('</style>\n</head>', NAV_CSS + '\n</style>\n</head>', 1)
+home = re.sub(r'<nav class="site-nav".*?</nav>(<script>/\* nav-menu \*/.*?</script>)?', lambda m: nav_for(('home', 'page')), home, count=1, flags=re.S)
 write('index.html', home)
+
+mc = read('minecraft-mods/index.html')
+mc = re.sub(r'\s*' + re.escape(NAV_CSS_A) + r'.*?' + re.escape(NAV_CSS_B), '', mc, flags=re.S)
+mc = mc.replace('</style>\n</head>', NAV_CSS + '\n</style>\n</head>', 1)
+mc = re.sub(r'<nav class="site-nav".*?</nav>(<script>/\* nav-menu \*/.*?</script>)?', lambda m: nav_for(('mc', 'page')), mc, count=1, flags=re.S)
+write('minecraft-mods/index.html', mc)
 
 # ----------------------------------------------------------------- sitemap
 urls = ['', 'minecraft-mods/', 'indie-games/'] + ['games/%s/' % g['slug'] for g in GAMES] + ['home/privacy']
