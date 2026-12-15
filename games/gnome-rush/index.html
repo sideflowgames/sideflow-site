@@ -94,57 +94,6 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 @media (max-width: 560px) { .site-nav .brand span { display: none; } .site-nav ul a { padding: 0 10px; font-size: 0.9rem; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
 
 /* games-css:start */
 .pill { display: inline-block; align-self: flex-start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--void); background: var(--lime); border-radius: 999px; padding: 2px 12px; }
@@ -238,7 +187,7 @@ html { scroll-behavior: smooth; }
 <section style="padding-top: 0">
   <div class="wrap">
     <h2 class="morehead" style="font-size: clamp(1.4rem, 3vw, 1.9rem)">More from Sideflow</h2>
-    <div class="more"><a class="gcard" href="/games/rescue-rig/"><span class="pill live">Out now</span><strong>Rescue Rig</strong><span class="blurb">An EMS incremental game built around basic life support, made by a working medic.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/box-alarm/"><span class="pill live">Out now</span><strong>Box Alarm</strong><span class="blurb">A firefighting incremental game where the fire sets the clock.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/the-big-blow/"><span class="pill early">Early access</span><strong>The Big Blow</strong><span class="blurb">A cozy open-world cleanup game. A freak storm scattered a town, and you put it back together.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/neon-nectar/"><span class="pill dev">In development</span><strong>Neon Nectar</strong><span class="blurb">An endless neon butterfly garden. Grow it, fill it, collect every species.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/sapiens-go-home/"><span class="pill dev">In development</span><strong>Sapiens Go Home</strong><span class="blurb">A reverse alien invasion. The humans are the aliens, and the galaxy is not ready.</span><span class="go">See the game &rarr;</span></a></div>
+    <div class="more"><a class="gcard" href="/games/rescue-rig/"><span class="pill live">Out now</span><strong>Rescue Rig</strong><span class="blurb">An EMS incremental game built around basic life support, made by a working medic.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/box-alarm/"><span class="pill live">Out now</span><strong>Box Alarm</strong><span class="blurb">A firefighting incremental game where the fire sets the clock.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/the-big-blow/"><span class="pill early">Early access</span><strong>The Big Blow</strong><span class="blurb">A cozy open-world cleanup game. A freak storm scattered a town, and you put it back together.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/neon-nectar/"><span class="pill early">Early access</span><strong>Neon Nectar</strong><span class="blurb">An endless neon butterfly garden. Grow it, fill it, collect every species.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/sapiens-go-home/"><span class="pill early">Early access</span><strong>Sapiens Go Home</strong><span class="blurb">A reverse alien invasion. The humans are the aliens, and the galaxy is not ready.</span><span class="go">See the game &rarr;</span></a></div>
   </div>
 </section>
 </main>
@@ -255,6 +204,8 @@ html { scroll-behavior: smooth; }
       <p><a href="https://sideflow.itch.io/box-alarm" target="_blank" rel="noopener">Box Alarm on itch.io</a></p>
       <p><a href="https://sideflow.itch.io/gnome-rush" target="_blank" rel="noopener">Gnome Rush on itch.io</a></p>
       <p><a href="https://sideflow.itch.io/the-big-blow" target="_blank" rel="noopener">The Big Blow on itch.io</a></p>
+      <p><a href="https://sideflow.itch.io/neon-nectar" target="_blank" rel="noopener">Neon Nectar on itch.io</a></p>
+      <p><a href="https://sideflow.itch.io/sapiens-go-home" target="_blank" rel="noopener">Sapiens Go Home on itch.io</a></p>
       <p><a href="/home/privacy">Privacy Policy</a></p>
       <p><a href="#" data-sf-cookie-settings>Cookie settings</a></p>
       <p>Contact: <a href="mailto:Sideflowgames@gmail.com">Sideflowgames@gmail.com</a></p>

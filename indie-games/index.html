@@ -94,57 +94,6 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 @media (max-width: 560px) { .site-nav .brand span { display: none; } .site-nav ul a { padding: 0 10px; font-size: 0.9rem; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
 
 /* games-css:start */
 .pill { display: inline-block; align-self: flex-start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--void); background: var(--lime); border-radius: 999px; padding: 2px 12px; }
@@ -212,7 +161,7 @@ html { scroll-behavior: smooth; }
   <div class="wrap">
     <p class="eyebrow">Indie Games</p>
     <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">Six games, all a little sideways.</h1>
-    <p class="lede">Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. Neon Nectar and Sapiens Go Home are on the way. Pick a game to see the details.</p>
+    <p class="lede">Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Pick a game to see the details.</p>
     <div class="games">
 
       <article class="game">
@@ -248,19 +197,19 @@ html { scroll-behavior: smooth; }
       </article>
 
       <article class="game">
-        <span class="pill dev">In development</span>
+        <span class="pill early">Early access</span>
         <h2 class="g5"><a href="/games/neon-nectar/">Neon Nectar</a></h2>
         <p>An endless neon butterfly garden. Grow it, fill it, collect every species.</p>
-        <ul class="chips" aria-label="Neon Nectar details"><li>In development</li><li>Unity, 3D</li></ul>
-        <div class="cta"><a class="btn solid" href="/games/neon-nectar/">Game page</a></div>
+        <ul class="chips" aria-label="Neon Nectar details"><li>Early access</li><li>Unity, 3D</li></ul>
+        <div class="cta"><a class="btn solid" href="/games/neon-nectar/">Game page</a><a class="btn" href="https://sideflow.itch.io/neon-nectar" target="_blank" rel="noopener">Play on itch.io</a></div>
       </article>
 
       <article class="game">
-        <span class="pill dev">In development</span>
+        <span class="pill early">Early access</span>
         <h2 class="g6"><a href="/games/sapiens-go-home/">Sapiens Go Home</a></h2>
         <p>A reverse alien invasion. The humans are the aliens, and the galaxy is not ready.</p>
-        <ul class="chips" aria-label="Sapiens Go Home details"><li>In development</li><li>Unity, 2D merge and 3D battlefield</li></ul>
-        <div class="cta"><a class="btn solid" href="/games/sapiens-go-home/">Game page</a></div>
+        <ul class="chips" aria-label="Sapiens Go Home details"><li>Early access</li><li>Unity, 2D merge and 3D battlefield</li></ul>
+        <div class="cta"><a class="btn solid" href="/games/sapiens-go-home/">Game page</a><a class="btn" href="https://sideflow.itch.io/sapiens-go-home" target="_blank" rel="noopener">Play on itch.io</a></div>
       </article>
 
     </div>
@@ -280,6 +229,8 @@ html { scroll-behavior: smooth; }
       <p><a href="https://sideflow.itch.io/box-alarm" target="_blank" rel="noopener">Box Alarm on itch.io</a></p>
       <p><a href="https://sideflow.itch.io/gnome-rush" target="_blank" rel="noopener">Gnome Rush on itch.io</a></p>
       <p><a href="https://sideflow.itch.io/the-big-blow" target="_blank" rel="noopener">The Big Blow on itch.io</a></p>
+      <p><a href="https://sideflow.itch.io/neon-nectar" target="_blank" rel="noopener">Neon Nectar on itch.io</a></p>
+      <p><a href="https://sideflow.itch.io/sapiens-go-home" target="_blank" rel="noopener">Sapiens Go Home on itch.io</a></p>
       <p><a href="/home/privacy">Privacy Policy</a></p>
       <p><a href="#" data-sf-cookie-settings>Cookie settings</a></p>
       <p>Contact: <a href="mailto:Sideflowgames@gmail.com">Sideflowgames@gmail.com</a></p>

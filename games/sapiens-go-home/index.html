@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sapiens Go Home | Sideflow Games</title>
-<meta name="description" content="Sapiens Go Home is a reverse alien invasion game from Sideflow Games, in development. Humans are the invaders, and there are 300 worlds to land on. Merge units, then run the battle.">
+<meta name="description" content="Sapiens Go Home is a reverse alien invasion game from Sideflow Games, in early access. Humans are the invaders. Merge units, then run the battle. Play in your browser or download it for Windows.">
 <link rel="canonical" href="https://www.sideflowgames.com/games/sapiens-go-home/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20170%22%3E%3Crect%20width%3D%22240%22%20height%3D%22170%22%20fill%3D%22%230B0B1A%22/%3E%3Cpath%20d%3D%22M12%20128%20C52%2028%2092%2028%20122%2092%20S192%20160%20228%2062%22%20fill%3D%22none%22%20stroke%3D%22%23FF2BD6%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M12%20108%20C52%208%2092%208%20122%2072%20S192%20140%20228%2042%22%20fill%3D%22none%22%20stroke%3D%22%2319F0FF%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22168%22%20cy%3D%22132%22%20r%3D%2215%22%20fill%3D%22%23C6FF3D%22/%3E%3C/svg%3E">
 <meta property="og:title" content="Sapiens Go Home | Sideflow Games">
-<meta property="og:description" content="Sapiens Go Home is a reverse alien invasion game from Sideflow Games, in development. Humans are the invaders, and there are 300 worlds to land on. Merge units, then run the battle.">
+<meta property="og:description" content="Sapiens Go Home is a reverse alien invasion game from Sideflow Games, in early access. Humans are the invaders. Merge units, then run the battle. Play in your browser or download it for Windows.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sideflowgames.com/games/sapiens-go-home/">
 <meta name="theme-color" content="#0B0B1A">
@@ -94,57 +94,6 @@ footer .big { font-family: var(--display); color: var(--ghost); font-size: 1.3re
 @media (max-width: 560px) { .site-nav .brand span { display: none; } .site-nav ul a { padding: 0 10px; font-size: 0.9rem; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
-/* nav-css:start */
-.site-nav ul > li { position: relative; }
-.has-menu { display: flex; align-items: center; }
-.has-menu > a { padding-right: 4px !important; }
-.menu-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--muted); border-radius: 8px; }
-.menu-toggle:hover, .menu-toggle:focus-visible { color: var(--ghost); background: rgba(25,240,255,0.08); }
-.menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.menu-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
-.site-nav ul.submenu { display: none; position: absolute; top: 100%; right: 0; min-width: 230px; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 12px rgba(25,240,255,0.04); z-index: 60; }
-.has-menu.open > .submenu { display: flex; }
-@media (hover: hover) { .has-menu:hover > .submenu { display: flex; } }
-.site-nav ul.submenu a { width: 100%; border-bottom: 0; padding: 0 12px; white-space: nowrap; }
-.site-nav ul.submenu a[aria-current="true"], .site-nav ul.submenu a[aria-current="page"] { color: var(--cyan); background: rgba(25,240,255,0.08); }
-.submenu .tag { margin-left: auto; padding-left: 14px; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.submenu li.sep { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 4px; }
-/* nav-css:end */
 
 /* games-css:start */
 .pill { display: inline-block; align-self: flex-start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--void); background: var(--lime); border-radius: 999px; padding: 2px 12px; }
@@ -212,10 +161,10 @@ html { scroll-behavior: smooth; }
   <div class="wrap">
     <a class="back" href="/indie-games/">&larr; All games</a>
     <p class="eyebrow" style="margin-top: 18px">Indie Games</p>
-    <span class="pill dev">In development</span>
+    <span class="pill early">Early access</span>
     <h1 class="gtitle g6">Sapiens Go Home</h1>
     <p class="gtag">The aliens are us.</p>
-    <div class="cta"><a class="btn solid" href="/indie-games/">See all games</a></div>
+    <div class="cta"><a class="btn solid" href="https://sideflow.itch.io/sapiens-go-home" target="_blank" rel="noopener">Play on itch.io</a><a class="btn" href="/indie-games/">All games</a></div>
   </div>
 </section>
 
@@ -223,14 +172,14 @@ html { scroll-behavior: smooth; }
   <div class="wrap gbody">
     <div>
       <h2>About</h2>
-      <p>A reverse alien invasion. You command the human fleet, and the humans are the invaders landing on somebody else’s planet. It is wonky, wild and outlandish on purpose.</p><p>Merge your units on the mothership, then watch the battle on the planet below, and step in when you want to.</p>
+      <p>A reverse alien invasion. You command the human fleet, and the humans are the invaders landing on somebody else’s planet. It is wonky, wild and outlandish on purpose.</p><p>Merge your units on the mothership, then watch the battle on the planet below, and step in when you want to.</p><p>Sapiens Go Home is in early access. You can play it right now in your browser or download the Windows version.</p>
       <h3>What you do</h3>
-      <ul class="list"><li>Merge units on a floating mothership board</li><li>Land on the planet and run the battle on a big 3D battlefield</li><li>Click to take control of some of your units mid-fight</li><li>Work through 300 worlds in 12 galaxies, each species with its own quirks and defenses</li><li>Field corporate colonizers, clueless tourists and pure absurd mashups</li></ul>
+      <ul class="list"><li>Merge units on a floating mothership board</li><li>Land on the planet and run the battle on a big 3D battlefield</li><li>Click to take control of some of your units mid-fight</li><li>Take on worlds whose species each have their own quirks and defenses</li><li>Field corporate colonizers, clueless tourists and pure absurd mashups</li></ul>
       
-      
+      <p class="note">Early access starts with the first two galaxies. More are added over time.</p>
     </div>
     <aside class="panel facts" aria-label="Game details">
-      <dl><dt>Status</dt><dd>In development</dd><dt>Engine</dt><dd>Unity, 2D merge and 3D battlefield</dd><dt>Planned</dt><dd>PC, on itch.io, with a free demo</dd></dl>
+      <dl><dt>Status</dt><dd>Early access</dd><dt>Engine</dt><dd>Unity, 2D merge and 3D battlefield</dd><dt>Play</dt><dd>Browser or Windows download on itch.io</dd><dt>Long-term plan</dt><dd>300 worlds in 12 galaxies</dd></dl>
     </aside>
   </div>
 </section>
@@ -238,7 +187,7 @@ html { scroll-behavior: smooth; }
 <section style="padding-top: 0">
   <div class="wrap">
     <h2 class="morehead" style="font-size: clamp(1.4rem, 3vw, 1.9rem)">More from Sideflow</h2>
-    <div class="more"><a class="gcard" href="/games/rescue-rig/"><span class="pill live">Out now</span><strong>Rescue Rig</strong><span class="blurb">An EMS incremental game built around basic life support, made by a working medic.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/box-alarm/"><span class="pill live">Out now</span><strong>Box Alarm</strong><span class="blurb">A firefighting incremental game where the fire sets the clock.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/gnome-rush/"><span class="pill live">Out now</span><strong>Gnome Rush</strong><span class="blurb">A gate-runner squad shooter where bathrobe dads defend the lawn from a garden gnome horde.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/the-big-blow/"><span class="pill early">Early access</span><strong>The Big Blow</strong><span class="blurb">A cozy open-world cleanup game. A freak storm scattered a town, and you put it back together.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/neon-nectar/"><span class="pill dev">In development</span><strong>Neon Nectar</strong><span class="blurb">An endless neon butterfly garden. Grow it, fill it, collect every species.</span><span class="go">See the game &rarr;</span></a></div>
+    <div class="more"><a class="gcard" href="/games/rescue-rig/"><span class="pill live">Out now</span><strong>Rescue Rig</strong><span class="blurb">An EMS incremental game built around basic life support, made by a working medic.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/box-alarm/"><span class="pill live">Out now</span><strong>Box Alarm</strong><span class="blurb">A firefighting incremental game where the fire sets the clock.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/gnome-rush/"><span class="pill live">Out now</span><strong>Gnome Rush</strong><span class="blurb">A gate-runner squad shooter where bathrobe dads defend the lawn from a garden gnome horde.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/the-big-blow/"><span class="pill early">Early access</span><strong>The Big Blow</strong><span class="blurb">A cozy open-world cleanup game. A freak storm scattered a town, and you put it back together.</span><span class="go">See the game &rarr;</span></a><a class="gcard" href="/games/neon-nectar/"><span class="pill early">Early access</span><strong>Neon Nectar</strong><span class="blurb">An endless neon butterfly garden. Grow it, fill it, collect every species.</span><span class="go">See the game &rarr;</span></a></div>
   </div>
 </section>
 </main>
@@ -255,6 +204,8 @@ html { scroll-behavior: smooth; }
       <p><a href="https://sideflow.itch.io/box-alarm" target="_blank" rel="noopener">Box Alarm on itch.io</a></p>
       <p><a href="https://sideflow.itch.io/gnome-rush" target="_blank" rel="noopener">Gnome Rush on itch.io</a></p>
       <p><a href="https://sideflow.itch.io/the-big-blow" target="_blank" rel="noopener">The Big Blow on itch.io</a></p>
+      <p><a href="https://sideflow.itch.io/neon-nectar" target="_blank" rel="noopener">Neon Nectar on itch.io</a></p>
+      <p><a href="https://sideflow.itch.io/sapiens-go-home" target="_blank" rel="noopener">Sapiens Go Home on itch.io</a></p>
       <p><a href="/home/privacy">Privacy Policy</a></p>
       <p><a href="#" data-sf-cookie-settings>Cookie settings</a></p>
       <p>Contact: <a href="mailto:Sideflowgames@gmail.com">Sideflowgames@gmail.com</a></p>

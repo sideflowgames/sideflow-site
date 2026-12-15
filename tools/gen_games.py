@@ -68,26 +68,28 @@ GAMES = [
   facts=[('Status','Early access'),('Engine','Unity, first-person'),('Play','Free browser demo, or the Windows full game, on itch.io'),('Price','Demo free, full game $7.99')],
   links=[('Try it on itch.io','https://sideflow.itch.io/the-big-blow')],
   note='The browser demo covers the start area and the first zone. The rest of the town is in the full game.'),
- dict(slug='neon-nectar', name='Neon Nectar', cls='g5', accent='#C6FF3D', status='In development', pill='dev',
+ dict(slug='neon-nectar', name='Neon Nectar', cls='g5', accent='#C6FF3D', status='Early access', pill='early',
   hub='An endless neon butterfly garden. Grow it, fill it, collect every species.',
   tag='An endless neon butterfly garden.',
-  desc='Neon Nectar is a butterfly garden incremental game from Sideflow Games, in development. Build a garden, attract butterflies and collect every species, real and invented.',
+  desc='Neon Nectar is a butterfly garden incremental game from Sideflow Games, in early access. Build a garden, attract butterflies and collect every species, real and invented. Play in your browser or download it for Windows.',
   about=['Build a garden, attract butterflies and collect every species. Neon Nectar is an incremental game that never really ends: prestige, start again and grow something bigger.',
-         'Some of the species are real, and some are ours, invented for Neon Nectar. There is plenty to do while you wait, and a few minor threats to keep an eye on.'],
+         'Some of the species are real, and some are ours, invented for Neon Nectar. There is plenty to do while you wait, and a few minor threats to keep an eye on.',
+         'Neon Nectar is in early access. You can play it right now in your browser or download the Windows version, and it will keep growing.'],
   doing=['Build beds and grow a terraced neon garden','Attract and collect butterflies, real and invented','Visit new zones, each with its own beds and flowers','Prestige to start again with a bigger garden'],
   extras=[('Zones',['Backyard','Meadow','Wetland','Rainforest','Moonlit Grove'])],
-  facts=[('Status','In development'),('Engine','Unity, 3D'),('Planned','itch.io, in the browser and as a Windows download')],
-  links=[], note=None),
- dict(slug='sapiens-go-home', name='Sapiens Go Home', cls='g6', accent='#FF2BD6', status='In development', pill='dev',
+  facts=[('Status','Early access'),('Engine','Unity, 3D'),('Play','Browser or Windows download on itch.io')],
+  links=[('Play on itch.io','https://sideflow.itch.io/neon-nectar')], note='Early access means the game is still being built, so expect updates and changes.'),
+ dict(slug='sapiens-go-home', name='Sapiens Go Home', cls='g6', accent='#FF2BD6', status='Early access', pill='early',
   hub='A reverse alien invasion. The humans are the aliens, and the galaxy is not ready.',
   tag='The aliens are us.',
-  desc='Sapiens Go Home is a reverse alien invasion game from Sideflow Games, in development. Humans are the invaders, and there are 300 worlds to land on. Merge units, then run the battle.',
-  about=['A reverse alien invasion. You command the human fleet, and the humans are the invaders landing on somebody else’s planet. It is wonky, wild and outlandish on purpose.',
-         'Merge your units on the mothership, then watch the battle on the planet below, and step in when you want to.'],
-  doing=['Merge units on a floating mothership board','Land on the planet and run the battle on a big 3D battlefield','Click to take control of some of your units mid-fight','Work through 300 worlds in 12 galaxies, each species with its own quirks and defenses','Field corporate colonizers, clueless tourists and pure absurd mashups'],
+  desc='Sapiens Go Home is a reverse alien invasion game from Sideflow Games, in early access. Humans are the invaders. Merge units, then run the battle. Play in your browser or download it for Windows.',
+  about=['A reverse alien invasion. You command the human fleet, and the humans are the invaders landing on somebody else\u2019s planet. It is wonky, wild and outlandish on purpose.',
+         'Merge your units on the mothership, then watch the battle on the planet below, and step in when you want to.',
+         'Sapiens Go Home is in early access. You can play it right now in your browser or download the Windows version.'],
+  doing=['Merge units on a floating mothership board','Land on the planet and run the battle on a big 3D battlefield','Click to take control of some of your units mid-fight','Take on worlds whose species each have their own quirks and defenses','Field corporate colonizers, clueless tourists and pure absurd mashups'],
   extras=[],
-  facts=[('Status','In development'),('Engine','Unity, 2D merge and 3D battlefield'),('Planned','PC, on itch.io, with a free demo')],
-  links=[], note=None),
+  facts=[('Status','Early access'),('Engine','Unity, 2D merge and 3D battlefield'),('Play','Browser or Windows download on itch.io'),('Long-term plan','300 worlds in 12 galaxies')],
+  links=[('Play on itch.io','https://sideflow.itch.io/sapiens-go-home')], note='Early access starts with the first two galaxies. More are added over time.'),
 ]
 BY = {g['slug']: g for g in GAMES}
 
@@ -105,6 +107,7 @@ base = re.sub(r'\s*' + re.escape(CSS_MARK_A) + r'.*?' + re.escape(CSS_MARK_B), '
 HEAD_LINKS = re.search(r'(<link rel="preconnect".*?rel="stylesheet">)', base, re.S).group(1)
 FAV = re.search(r'<link rel="icon" href="[^"]+">', base).group(0)
 STYLE = re.search(r'<style>(.*?)</style>', base, re.S).group(1)
+STYLE = re.sub(r'\s*/\* nav-css:start \*/.*?/\* nav-css:end \*/', '', STYLE, flags=re.S)
 NAV = re.search(r'<nav class="site-nav".*?</nav>', base, re.S).group(0)
 NAV = re.sub(r'<li class="has-menu">.*?</ul></li>', '<li><a href="/indie-games/">Indie Games</a></li>', NAV, flags=re.S)
 NAV = re.sub(r'<script>/\* nav-menu \*/.*?</script>', '', NAV, flags=re.S)
@@ -176,6 +179,11 @@ def menu_html(cur_slug, hub_attr):
     return ('<li class="has-menu"><a href="/indie-games/"%s>Indie Games</a>'
             '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="games-menu" aria-label="Show games menu">%s</button>'
             '<ul class="submenu" id="games-menu"><li><a href="/indie-games/">All games</a></li>%s</ul></li>') % (hub_attr, CHEV, items)
+
+FOOT_OLD = '<p><a href="https://sideflow.itch.io/the-big-blow" target="_blank" rel="noopener">The Big Blow on itch.io</a></p>'
+FOOT_NEW = FOOT_OLD + '\n      <p><a href="https://sideflow.itch.io/neon-nectar" target="_blank" rel="noopener">Neon Nectar on itch.io</a></p>\n      <p><a href="https://sideflow.itch.io/sapiens-go-home" target="_blank" rel="noopener">Sapiens Go Home on itch.io</a></p>'
+def add_foot(t): return t if 'Neon Nectar on itch.io' in t else t.replace(FOOT_OLD, FOOT_NEW, 1)
+FOOTER = add_foot(FOOTER)
 
 def nav_for(current, cur_slug=None):
     n = NAV.replace(' aria-current="page"', '').replace(' aria-current="true"', '')
@@ -304,7 +312,7 @@ hub_body = f'''<main>
   <div class="wrap">
     <p class="eyebrow">Indie Games</p>
     <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">Six games, all a little sideways.</h1>
-    <p class="lede">Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. Neon Nectar and Sapiens Go Home are on the way. Pick a game to see the details.</p>
+    <p class="lede">Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Pick a game to see the details.</p>
     <div class="games">
 {''.join(game_card(g) for g in GAMES)}
     </div>
@@ -322,8 +330,7 @@ home = re.sub(r'\s*' + re.escape(CSS_MARK_A) + r'.*?' + re.escape(CSS_MARK_B), '
 home = home.replace('</style>\n</head>', GAMES_CSS + '\n</style>\n</head>', 1)
 # the Indie Games card: hub link instead of individual play buttons
 card_pat = re.compile(r'(<h3>)[^<]*itch\.io</h3>\s*<p>.*?</p>\s*<div class="cta".*?</div>\s*<p class="where">.*?</p>', re.S)
-new_card = ('<h3>Six indie games</h3>\n          <p>Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. '
-            'Neon Nectar and Sapiens Go Home are on the way.</p>\n          '
+new_card = ('<h3>Six indie games</h3>\n          <p>Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access.</p>\n          '
             '<div class="cta" style="margin-top: 0"><a class="btn solid" href="/indie-games/">Browse all games</a></div>')
 if card_pat.search(home):
     home = card_pat.sub(lambda m: new_card, home, count=1)
@@ -331,6 +338,7 @@ elif '<h3>Six indie games</h3>' not in home:
     raise SystemExit('Home games card not found')
 home = home.replace('aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow, all on itch.io"', 'aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow"')
 home = home.replace('Rescue Rig, Gnome Rush and The Big Blow are out on itch.io, and Box Alarm is playable while it is still in development. ', 'Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. ')
+home = home.replace('Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. Neon Nectar and Sapiens Go Home are on the way.', 'Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access.')
 home = home.replace('<span class="s">NOW ON ITCH.IO</span>', '<span class="s">ON ITCH.IO</span>')
 GRID_A, GRID_B = '<!-- games-grid:start -->', '<!-- games-grid:end -->'
 home = re.sub(re.escape(GRID_A) + r'.*?' + re.escape(GRID_B) + r'\n?', '', home, flags=re.S)
@@ -349,12 +357,14 @@ assert n == 1, 'could not place the games grid on Home'
 home = re.sub(r'\s*' + re.escape(NAV_CSS_A) + r'.*?' + re.escape(NAV_CSS_B), '', home, flags=re.S)
 home = home.replace('</style>\n</head>', NAV_CSS + '\n</style>\n</head>', 1)
 home = re.sub(r'<nav class="site-nav".*?</nav>(<script>/\* nav-menu \*/.*?</script>)?', lambda m: nav_for(('home', 'page')), home, count=1, flags=re.S)
+home = add_foot(home)
 write('index.html', home)
 
 mc = read('minecraft-mods/index.html')
 mc = re.sub(r'\s*' + re.escape(NAV_CSS_A) + r'.*?' + re.escape(NAV_CSS_B), '', mc, flags=re.S)
 mc = mc.replace('</style>\n</head>', NAV_CSS + '\n</style>\n</head>', 1)
 mc = re.sub(r'<nav class="site-nav".*?</nav>(<script>/\* nav-menu \*/.*?</script>)?', lambda m: nav_for(('mc', 'page')), mc, count=1, flags=re.S)
+mc = add_foot(mc)
 write('minecraft-mods/index.html', mc)
 
 # ----------------------------------------------------------------- sitemap
