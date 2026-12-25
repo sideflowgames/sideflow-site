@@ -90,6 +90,29 @@ GAMES = [
   extras=[],
   facts=[('Status','Early access'),('Engine','Unity, 2D merge and 3D battlefield'),('Play','Browser or Windows download on itch.io'),('Long-term plan','300 worlds in 12 galaxies')],
   links=[('Play on itch.io','https://sideflow.itch.io/sapiens-go-home')], note='Early access starts with the first two galaxies. More are added over time.'),
+ # When the itch page goes live: set links to [('Play the free demo','https://sideflow.itch.io/spread-thin')], status to 'Free demo' (pill 'early'),
+ # and change 'Coming soon' in the facts, the note and the demo section.
+ dict(slug='spread-thin', name='Spread Thin', cls='g7', accent='#C6FF3D', status='Demo coming soon', pill='dev',
+  hub='A very weird butter-churning sandbox. Gramma left you a creamery. And the debt.',
+  tag='Gramma left you a creamery. And the debt.',
+  desc='Spread Thin is a 3D open-world butter-churning sandbox from Sideflow Games. Discover secret butters, build ridiculous churning machines and save Gramma\u2019s creamery. Free Windows demo coming soon, with Early Access to follow.',
+  art=('banner.webp', 1600, 500, 'A giant tub of Gramma\u2019s butter on Main Street, with jars flying, a cow, two hens and cheering churners'), share='share.jpg',
+  about=['Spread Thin is a 3D open-world butter-churning sandbox set on Butter Island, where the cream is fresh, the customers are impatient, and nobody has ever asked if you should put the jar in a washing machine.',
+         'Fill a jar with cream. Add something you found on the beach. Shake it, throw it, wash it or build a machine to launch it. Then open the lid and find out what you made.',
+         'Every butter is a secret until you make it. What you get depends on what goes in the jar, how it\u2019s churned, and what\u2019s going on outside. Some butters only happen at dusk, in the fog, or in the middle of a storm.'],
+  doing=['Gather ingredients around the island, from sea salt to bottled fog',
+         'Churn by hand, in Gramma\u2019s rocking chair, or in the washer at Suds & Spuds, the laundromat that also sells baked potatoes',
+         'Build a churning machine out of ramps, fans, springs, a bowling ball and a giant toaster, then watch it run',
+         'Serve customers at the counter before they give up and leave',
+         'Rent a bike, eat a potato and explore a whole seaside town'],
+  sections=[('The free demo', ['The demo is Creamery Cove, the first part of the island. Find 12 butters and save up 300 Butter Bucks to fix the old bridge and you\u2019ve finished it, but the creamery stays open for as long as you like.'],
+             ['25 butters to discover','A build yard with 24 machine parts to unlock','15 Acheesements. Yes, that\u2019s what they\u2019re called.','Three save slots, and a churner you can dress up yourself','Keyboard and mouse, or a controller']),
+            ('Coming in Early Access', ['Early Access opens up the rest of what\u2019s been built so far: 618 butters, 19 ways to churn, a build yard in every area, and a story about a very smug margarine company that wants your island.'],
+             ['Buttercup Meadows: a dancing cow, goats on a treadmill, and a catapult','Shipwreck Reef: Captain Bev, a manatee, and a submarine that churns','Margarine Swamp: airboats, bullfrogs, and sneaking around Margarine Corp','Cheese Caves: a minecart coaster and the biggest cow you\u2019ve ever seen']),
+            ('The plan for the finished game', [], ['1,000 butters','More of the island to explore','The rest of the story','Online co-op for up to four churners, some time after Early Access starts'])],
+  extras=[],
+  facts=[('Status','In development'),('Demo','Coming soon, free'),('Early Access','Date to be announced'),('Engine','Unity, 3D'),('Platform','Windows'),('Play','itch.io'),('Players','Single-player'),('Price','To be announced')],
+  links=[], note='The demo is on its way to itch.io. The link will go up here as soon as it\u2019s live.'),
 ]
 BY = {g['slug']: g for g in GAMES}
 
@@ -126,6 +149,11 @@ GAMES_CSS = CSS_MARK_A + '''
 .gtitle.g6 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
 .game h2.g5 { text-shadow: 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent); }
 .game h2.g6 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
+.gtitle.g7 { text-shadow: 0 0 2px color-mix(in srgb, #FFCC45 45%, transparent), 0 0 12px color-mix(in srgb, #FFCC45 32%, transparent); }
+.game h2.g7 { text-shadow: 0 0 2px color-mix(in srgb, #FFCC45 45%, transparent), 0 0 12px color-mix(in srgb, #FFCC45 32%, transparent); }
+.gart { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--edge); margin-top: 32px; }
+.gsec { margin-top: 34px; }
+.gsec + .note, .gbody p.note { margin-top: 24px; }
 .game h2 a { color: inherit; text-decoration: none; }
 .ghero { padding-block: 40px 48px; background: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--accent, #19F0FF) 11%, transparent), transparent 62%); border-bottom: 1px solid var(--edge); }
 .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
@@ -193,8 +221,9 @@ def nav_for(current, cur_slug=None):
     n = n.replace('<li><a href="/indie-games/">Indie Games</a></li>', menu_html(cur_slug, hub_attr), 1)
     return n.replace('</nav>', '</nav>' + NAV_JS, 1)
 
-def page(title, desc, path, body, nav_current, accent=None, cur_slug=None):
+def page(title, desc, path, body, nav_current, accent=None, cur_slug=None, share=None):
     canon = SITE + path
+    share_tags = '\n<meta property="og:image" content="%s%s">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">' % (canon, share) if share else ''
     style_attr = ' style="--accent: %s"' % accent if accent else ''
     return f'''<!doctype html>
 <html lang="en">
@@ -210,7 +239,7 @@ def page(title, desc, path, body, nav_current, accent=None, cur_slug=None):
 <meta property="og:title" content="{H(title, quote=True)}">
 <meta property="og:description" content="{H(desc, quote=True)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{canon}">
+<meta property="og:url" content="{canon}">{share_tags}
 <meta name="theme-color" content="#0B0B1A">
 {HEAD_LINKS}
 <style>{STYLE}
@@ -258,6 +287,8 @@ def game_page(g):
     doing = '<ul class="list">%s</ul>' % ''.join('<li>%s</li>' % H(d) for d in g['doing'])
     extras = ''.join('<h3>%s</h3>%s' % (H(t), chips(items, t)) for t, items in g['extras'])
     facts = ''.join('<dt>%s</dt><dd>%s</dd>' % (H(k), H(v)) for k, v in g['facts'])
+    sections = ''.join('<div class="gsec"><h2>%s</h2>%s<ul class="list">%s</ul></div>' % (H(t), ''.join('<p>%s</p>' % H(p) for p in ps), ''.join('<li>%s</li>' % H(i) for i in items)) for t, ps, items in g.get('sections', []))
+    art = '\n    <img class="gart" src="/games/%s/%s" width="%d" height="%d" alt="%s">' % ((g['slug'],) + g['art'][:3] + (H(g['art'][3], quote=True),)) if g.get('art') else ''
     note = '<p class="note">%s</p>' % H(g['note']) if g['note'] else ''
     cta = ''.join('<a class="btn%s" href="%s" target="_blank" rel="noopener">%s</a>' % (' solid' if i == 0 else '', u, H(t)) for i, (t, u) in enumerate(g['links']))
     if not g['links']:
@@ -272,7 +303,7 @@ def game_page(g):
     {pill(g)}
     <h1 class="gtitle {g['cls']}">{H(g['name'])}</h1>
     <p class="gtag">{H(g['tag'])}</p>
-    <div class="cta">{cta}</div>
+    <div class="cta">{cta}</div>{art}
   </div>
 </section>
 
@@ -283,7 +314,7 @@ def game_page(g):
       {about}
       <h3>What you do</h3>
       {doing}
-      {extras}
+      {sections}{extras}
       {note}
     </div>
     <aside class="panel facts" aria-label="Game details">
@@ -300,19 +331,18 @@ def game_page(g):
 </section>
 </main>
 '''
-    return page('%s | Sideflow Games' % g['name'], g['desc'], '/games/%s/' % g['slug'], body, ('games', 'true'), g['accent'], g['slug'])
+    return page('%s | Sideflow Games' % g['name'], g['desc'], '/games/%s/' % g['slug'], body, ('games', 'true'), g['accent'], g['slug'], g.get('share'))
 
 for g in GAMES:
     write('games/%s/index.html' % g['slug'], game_page(g))
 
 # ----------------------------------------------------------------- hub page
-live = [g for g in GAMES if g['pill'] in ('live', 'early')]
 hub_body = f'''<main>
 <section class="head" style="padding-bottom: 80px">
   <div class="wrap">
     <p class="eyebrow">Indie Games</p>
-    <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">Six games, all a little sideways.</h1>
-    <p class="lede">Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Pick a game to see the details.</p>
+    <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">Seven games, all a little sideways.</h1>
+    <p class="lede">Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Spread Thin is next, with a free demo on the way. Pick a game to see the details.</p>
     <div class="games">
 {''.join(game_card(g) for g in GAMES)}
     </div>
@@ -321,7 +351,7 @@ hub_body = f'''<main>
 </main>
 '''
 write('indie-games/index.html', page('Indie Games | Sideflow Games',
-      'Indie games from Sideflow Games: Rescue Rig, Box Alarm, Gnome Rush, The Big Blow, Neon Nectar and Sapiens Go Home.',
+      'Indie games from Sideflow Games: Rescue Rig, Box Alarm, Gnome Rush, The Big Blow, Neon Nectar, Sapiens Go Home and Spread Thin.',
       '/indie-games/', hub_body, ('games', 'page')))
 
 # ----------------------------------------------------------------- home page
@@ -329,12 +359,12 @@ home = read('index.html')
 home = re.sub(r'\s*' + re.escape(CSS_MARK_A) + r'.*?' + re.escape(CSS_MARK_B), '', home, flags=re.S)
 home = home.replace('</style>\n</head>', GAMES_CSS + '\n</style>\n</head>', 1)
 # the Indie Games card: hub link instead of individual play buttons
-card_pat = re.compile(r'(<h3>)[^<]*itch\.io</h3>\s*<p>.*?</p>\s*<div class="cta".*?</div>\s*<p class="where">.*?</p>', re.S)
-new_card = ('<h3>Six indie games</h3>\n          <p>Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access.</p>\n          '
+card_pat = re.compile(r'<h3>\w+ indie games</h3>\s*<p>.*?</p>\s*<div class="cta".*?</div>', re.S)
+new_card = ('<h3>Seven indie games</h3>\n          <p>Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Spread Thin is next, with a free demo on the way.</p>\n          '
             '<div class="cta" style="margin-top: 0"><a class="btn solid" href="/indie-games/">Browse all games</a></div>')
 if card_pat.search(home):
     home = card_pat.sub(lambda m: new_card, home, count=1)
-elif '<h3>Six indie games</h3>' not in home:
+else:
     raise SystemExit('Home games card not found')
 home = home.replace('aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow, all on itch.io"', 'aria-label="Rescue Rig, Box Alarm, Gnome Rush and The Big Blow"')
 home = home.replace('Rescue Rig, Gnome Rush and The Big Blow are out on itch.io, and Box Alarm is playable while it is still in development. ', 'Rescue Rig, Box Alarm, Gnome Rush and The Big Blow are out on itch.io. ')
@@ -367,8 +397,13 @@ mc = re.sub(r'<nav class="site-nav".*?</nav>(<script>/\* nav-menu \*/.*?</script
 mc = add_foot(mc)
 write('minecraft-mods/index.html', mc)
 
+# ----------------------------------------------------------------- casting page (hand-written; only its menu is kept in step)
+cast = read('casting/index.html')
+cast = re.sub(r'(<ul class="submenu" id="games-menu"><li><a href="/indie-games/">All games</a></li>).*?(</ul>)', lambda m: m.group(1) + ''.join('<li><a href="/games/%s/">%s</a></li>' % (g['slug'], H(g['name'])) for g in GAMES) + m.group(2), cast, count=1, flags=re.S)
+write('casting/index.html', cast)
+
 # ----------------------------------------------------------------- sitemap
-urls = ['', 'minecraft-mods/', 'indie-games/'] + ['games/%s/' % g['slug'] for g in GAMES] + ['home/privacy']
+urls = ['', 'minecraft-mods/', 'indie-games/'] + ['games/%s/' % g['slug'] for g in GAMES] + ['home/privacy', 'casting/']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       ''.join('  <url><loc>%s/%s</loc></url>\n' % (SITE, u) for u in urls) + '</urlset>\n')
 print('generated', len(GAMES), 'game pages, hub, home grid, sitemap')
