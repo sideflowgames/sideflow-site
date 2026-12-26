@@ -13,6 +13,19 @@ H = html.escape
 
 # ----------------------------------------------------------------- game data
 GAMES = [
+ dict(slug='hang-on-goober', name='Hang On, Goober!', cls='g8', accent='#19F0FF', status='Out now', pill='live',
+  hub='Baseball pinball where you ride the ball. Swing the bats, dodge the gloves, hang on.',
+  tag='Baseball pinball. You ride the ball.',
+  desc='Hang On, Goober! is a baseball pinball game from Sideflow Games where you ride the ball. Swing the bats, dodge the gloves and beat 32 ridiculous teams. Free in your browser on itch.io.',
+  art=('banner.webp', 1600, 500, 'Goober, a screaming peanut in a red cap, riding a giant baseball through a packed neon ballpark'), share='share.jpg',
+  video=('trailer.mp4', 'trailer-poster.jpg', 720, 1280, 'Hang On, Goober! gameplay trailer'),
+  about=['Goober the peanut fell asleep on the game ball, and now he\u2019s stuck on it. The camera chases him around a neon ballpark while you swing two bats for flippers and lean the ball toward the targets.',
+         'It\u2019s three innings with real baseball scoring: strikes, outs, runners on base and home runs over the wall. A whole game takes a few minutes.',
+         'Every so often the whole park tips over. Lean against the slope, because runs count double until it\u2019s over.'],
+  doing=['Swing the bats to launch Goober up the field','Hit targets for singles, doubles and triples, and stretch a hit before the throw comes in','Beat the glove in center field for a home run past the scoreboard','Steer clear of the gloves, or you\u2019re out','Win to face tougher teams, 32 in all, from the Lawn Chairs to the Squirrels'],
+  extras=[('A few of the teams',['Soggy Waffles','Loud Uncles','Disco Crabs','Tax Men','Tall Toddlers'])],
+  facts=[('Status','Out now'),('Engine','three.js, 3D'),('Play','Free in your browser on itch.io'),('Controls','Keyboard or touchscreen'),('Price','Free')],
+  links=[('Play free on itch.io','https://sideflow.itch.io/hang-on-goober')], note='No peanuts were roasted. One was teased.'),
  dict(slug='rescue-rig', name='Rescue Rig', cls='g1', accent='#FF2BD6', status='Out now', pill='live',
   hub='An EMS incremental game built around basic life support, made by a working medic.',
   tag='An EMS incremental game, made by a working medic.',
@@ -151,6 +164,10 @@ GAMES_CSS = CSS_MARK_A + '''
 .game h2.g6 { text-shadow: 0 0 2px color-mix(in srgb, var(--magenta) 45%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 32%, transparent); }
 .gtitle.g7 { text-shadow: 0 0 2px color-mix(in srgb, #FFCC45 45%, transparent), 0 0 12px color-mix(in srgb, #FFCC45 32%, transparent); }
 .game h2.g7 { text-shadow: 0 0 2px color-mix(in srgb, #FFCC45 45%, transparent), 0 0 12px color-mix(in srgb, #FFCC45 32%, transparent); }
+.gtitle.g8 { text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--magenta) 32%, transparent); }
+.game h2.g8 { text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--magenta) 32%, transparent); }
+.gside { display: grid; gap: 24px; justify-items: stretch; }
+.gvid { display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 16px; border: 1px solid var(--edge); background: var(--void); }
 .gart { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--edge); margin-top: 32px; }
 .gsec { margin-top: 34px; }
 .gsec + .note, .gbody p.note { margin-top: 24px; }
@@ -210,7 +227,11 @@ def menu_html(cur_slug, hub_attr):
 
 FOOT_OLD = '<p><a href="https://sideflow.itch.io/the-big-blow" target="_blank" rel="noopener">The Big Blow on itch.io</a></p>'
 FOOT_NEW = FOOT_OLD + '\n      <p><a href="https://sideflow.itch.io/neon-nectar" target="_blank" rel="noopener">Neon Nectar on itch.io</a></p>\n      <p><a href="https://sideflow.itch.io/sapiens-go-home" target="_blank" rel="noopener">Sapiens Go Home on itch.io</a></p>'
-def add_foot(t): return t if 'Neon Nectar on itch.io' in t else t.replace(FOOT_OLD, FOOT_NEW, 1)
+FOOT_RR = '<p><a href="https://sideflow.itch.io/rescue-rig" target="_blank" rel="noopener">Rescue Rig on itch.io</a></p>'
+FOOT_GOOBER = '<p><a href="https://sideflow.itch.io/hang-on-goober" target="_blank" rel="noopener">Hang On, Goober! on itch.io</a></p>'
+def add_foot(t):
+    if 'Neon Nectar on itch.io' not in t: t = t.replace(FOOT_OLD, FOOT_NEW, 1)
+    return t if 'Hang On, Goober! on itch.io' in t else t.replace(FOOT_RR, FOOT_GOOBER + '\n      ' + FOOT_RR, 1)
 FOOTER = add_foot(FOOTER)
 
 def nav_for(current, cur_slug=None):
@@ -290,6 +311,10 @@ def game_page(g):
     sections = ''.join('<div class="gsec"><h2>%s</h2>%s<ul class="list">%s</ul></div>' % (H(t), ''.join('<p>%s</p>' % H(p) for p in ps), ''.join('<li>%s</li>' % H(i) for i in items)) for t, ps, items in g.get('sections', []))
     art = '\n    <img class="gart" src="/games/%s/%s" width="%d" height="%d" alt="%s">' % ((g['slug'],) + g['art'][:3] + (H(g['art'][3], quote=True),)) if g.get('art') else ''
     note = '<p class="note">%s</p>' % H(g['note']) if g['note'] else ''
+    side = '<aside class="panel facts" aria-label="Game details">\n      <dl>%s</dl>\n    </aside>' % facts
+    if g.get('video'):
+        v, poster, vw, vh, label = g['video']; at = '/games/%s/' % g['slug']
+        side = '<div class="gside">%s\n    <video class="gvid" controls playsinline preload="none" width="%d" height="%d" poster="%s" aria-label="%s"><source src="%s" type="video/mp4"></video></div>' % (side, vw, vh, at + poster, H(label, quote=True), at + v)
     cta = ''.join('<a class="btn%s" href="%s" target="_blank" rel="noopener">%s</a>' % (' solid' if i == 0 else '', u, H(t)) for i, (t, u) in enumerate(g['links']))
     if not g['links']:
         cta = '<a class="btn solid" href="/indie-games/">See all games</a>'
@@ -317,9 +342,7 @@ def game_page(g):
       {sections}{extras}
       {note}
     </div>
-    <aside class="panel facts" aria-label="Game details">
-      <dl>{facts}</dl>
-    </aside>
+    {side}
   </div>
 </section>
 
@@ -341,8 +364,8 @@ hub_body = f'''<main>
 <section class="head" style="padding-bottom: 80px">
   <div class="wrap">
     <p class="eyebrow">Indie Games</p>
-    <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">Seven games, all a little sideways.</h1>
-    <p class="lede">Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Spread Thin is next, with a free demo on the way. Pick a game to see the details.</p>
+    <h1 style="font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; text-shadow: 0 0 2px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--cyan) 32%, transparent)">Eight games, all a little sideways.</h1>
+    <p class="lede">Hang On, Goober!, Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Spread Thin is next, with a free demo on the way. Pick a game to see the details.</p>
     <div class="games">
 {''.join(game_card(g) for g in GAMES)}
     </div>
@@ -351,7 +374,7 @@ hub_body = f'''<main>
 </main>
 '''
 write('indie-games/index.html', page('Indie Games | Sideflow Games',
-      'Indie games from Sideflow Games: Rescue Rig, Box Alarm, Gnome Rush, The Big Blow, Neon Nectar, Sapiens Go Home and Spread Thin.',
+      'Indie games from Sideflow Games: Hang On, Goober!, Rescue Rig, Box Alarm, Gnome Rush, The Big Blow, Neon Nectar, Sapiens Go Home and Spread Thin.',
       '/indie-games/', hub_body, ('games', 'page')))
 
 # ----------------------------------------------------------------- home page
@@ -360,7 +383,7 @@ home = re.sub(r'\s*' + re.escape(CSS_MARK_A) + r'.*?' + re.escape(CSS_MARK_B), '
 home = home.replace('</style>\n</head>', GAMES_CSS + '\n</style>\n</head>', 1)
 # the Indie Games card: hub link instead of individual play buttons
 card_pat = re.compile(r'<h3>\w+ indie games</h3>\s*<p>.*?</p>\s*<div class="cta".*?</div>', re.S)
-new_card = ('<h3>Seven indie games</h3>\n          <p>Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Spread Thin is next, with a free demo on the way.</p>\n          '
+new_card = ('<h3>Eight indie games</h3>\n          <p>Hang On, Goober!, Rescue Rig, Box Alarm and Gnome Rush are out on itch.io, and The Big Blow, Neon Nectar and Sapiens Go Home are in early access. Spread Thin is next, with a free demo on the way.</p>\n          '
             '<div class="cta" style="margin-top: 0"><a class="btn solid" href="/indie-games/">Browse all games</a></div>')
 if card_pat.search(home):
     home = card_pat.sub(lambda m: new_card, home, count=1)
@@ -400,7 +423,7 @@ write('minecraft-mods/index.html', mc)
 # ----------------------------------------------------------------- casting page (hand-written; only its menu is kept in step)
 cast = read('casting/index.html')
 cast = re.sub(r'(<ul class="submenu" id="games-menu"><li><a href="/indie-games/">All games</a></li>).*?(</ul>)', lambda m: m.group(1) + ''.join('<li><a href="/games/%s/">%s</a></li>' % (g['slug'], H(g['name'])) for g in GAMES) + m.group(2), cast, count=1, flags=re.S)
-write('casting/index.html', cast)
+write('casting/index.html', add_foot(cast))
 
 # ----------------------------------------------------------------- sitemap
 urls = ['', 'minecraft-mods/', 'indie-games/'] + ['games/%s/' % g['slug'] for g in GAMES] + ['home/privacy', 'casting/']
